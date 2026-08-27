@@ -1,10 +1,10 @@
-<div dir="rtl" align="right">
+<div align="center">
 
-# باحث — Researcher
+# Researcher
 
-### حوّل فضولك إلى بحث عربي موثّق، قابل للتحرير والطباعة
+### Turn curiosity into well-sourced Arabic research—ready to edit, design, and print
 
-تطبيق Flutter عربي بالكامل ينفّذ أبحاثًا معمّقة عبر Gemini وGoogle Search، يحفظ النتائج محليًا، ويحوّلها إلى ملفات PDF قابلة للتصميم والتخصيص.
+A fully Arabic, RTL-first Flutter application that performs in-depth research with Gemini and Google Search, stores results locally, and turns them into highly customizable PDF documents.
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
@@ -15,121 +15,121 @@
 
 ---
 
-## لماذا «باحث»؟
+## Why Researcher?
 
-صُمم التطبيق ليغطي الرحلة كاملة من السؤال إلى المستند النهائي، دون نقل النص يدويًا بين أدوات مختلفة:
+Researcher covers the complete journey from an initial question to a polished document, without forcing users to manually move content between multiple tools.
 
-- بحث عربي معمّق يعتمد على Gemini مع أداة Google Search.
-- تحديد طول النتيجة: قصيرة، متوسطة، أو طويلة.
-- نتيجة منظمة بصيغة Markdown: عناوين، نقاط، جداول، ومصادر.
-- تعديل النتيجة يدويًا أو إعادة تنفيذ البحث بالطلب نفسه.
-- حفظ الأبحاث والنتائج تلقائيًا في SQLite.
-- سجل قابل للبحث، مع حذف آمن بالضغط المطوّل والتأكيد.
-- مصمم PDF مباشر يدعم تخصيص كل الصفحات أو صفحة محددة.
-- تحكم في العنوان بالمحاذاة، السحب الدقيق، المواضع الجاهزة، أو صفحة غلاف مستقلة.
-- ألوان مخصصة للعناوين والخلفيات، أحجام خطوط، وصور خلفية بشفافية قابلة للتحكم.
-- تحويل جداول Markdown إلى جداول PDF عربية حقيقية.
-- اختصار روابط المصادر الظاهرة في PDF مع بقائها قابلة للنقر.
-- مشاركة ملف PDF أو طباعته وإعادة طباعته في أي وقت.
+- Perform detailed Arabic research using Gemini and the Google Search tool.
+- Choose the desired result length: short, medium, or long.
+- Receive structured Markdown with headings, bullet points, tables, and sources.
+- Edit the generated result or repeat the research using the same request.
+- Automatically save research requests and complete results in SQLite.
+- Search the complete history and safely delete items with a long press and confirmation.
+- Design PDFs with live previews and settings for all pages or one specific page.
+- Position the research title with alignment controls, accurate dragging, presets, or a separate cover page.
+- Customize heading colors, font sizes, page colors, background images, and image opacity.
+- Convert Markdown tables into real RTL-friendly PDF tables.
+- Display shortened source URLs in PDFs while keeping the links clickable.
+- Print, share, and regenerate saved research documents at any time.
 
-## تجربة الاستخدام
+## User Journey
 
 ```mermaid
-flowchart RL
-    A[الرئيسية] --> B[بحث جديد]
-    B --> C[العنوان والوصف]
-    C --> D{طول البحث}
-    D -->|قصير| E[Gemini + Google Search]
-    D -->|متوسط| E
-    D -->|طويل| E
-    E --> F[نتيجة عربية موثقة]
-    F --> G[تعديل النتيجة]
-    F --> H[إعادة البحث]
-    F --> I[مصمم PDF]
+flowchart LR
+    A[Home] --> B[New Research]
+    B --> C[Title and Description]
+    C --> D{Research Length}
+    D -->|Short| E[Gemini + Google Search]
+    D -->|Medium| E
+    D -->|Long| E
+    E --> F[Detailed Arabic Result]
+    F --> G[Edit Result]
+    F --> H[Repeat Research]
+    F --> I[PDF Designer]
     G --> J[(SQLite)]
     H --> J
     F --> J
-    J --> K[السجل]
-    I --> L[معاينة مباشرة]
-    L --> M[طباعة أو مشاركة]
+    J --> K[History]
+    I --> L[Live Preview]
+    L --> M[Print or Share]
 ```
 
-## واجهة عربية هادئة
+## Calm, Arabic-First Interface
 
-الواجهة مبنية من البداية باتجاه `RTL` وليست ترجمة لاحقة. تعتمد أسلوبًا مسطحًا قريبًا من فلسفة Apple: مساحات واضحة، حدود خفيفة، دون ظلال أو بطاقات مزدحمة، مع حركات قصيرة تحترم إعداد **تقليل الحركة** في النظام.
+The interface was designed for Arabic and RTL from the beginning rather than being translated after implementation. Its flat visual language takes inspiration from Apple UI principles: generous spacing, subtle borders, clear hierarchy, no heavy cards or shadows, and short purposeful animations that respect the system's **Reduce Motion** preference.
 
-| الصفحة | الوظيفة |
+| Page | Purpose |
 |---|---|
-| الرئيسية | بدء بحث جديد وعرض أحدث ثلاثة أبحاث |
-| السجل | عرض جميع الأبحاث، البحث فيها، فتحها أو حذفها |
-| الإعدادات | حفظ مفتاح Gemini API محليًا |
+| Home | Start new research and view the three latest results |
+| History | Browse, search, open, and delete all saved research |
+| Settings | Store the Gemini API key locally |
 
-## مصمم PDF
+## PDF Designer
 
-مصمم المستند مقسّم إلى أربع أدوات ثابتة وسريعة الوصول:
+The document designer is divided into four focused tool areas that remain easy to reach while the PDF preview stays visible.
 
-| الأداة | الإمكانات |
+| Tool | Capabilities |
 |---|---|
-| العنوان | سحب، محاذاة، تحكم أفقي وعمودي، 9 مواضع جاهزة، وغلاف مستقل |
-| الخطوط | لون العناوين، حجم العناوين، وحجم النص |
-| الخلفية | منتقي ألوان حر، صورة خلفية، والتحكم في الشفافية |
-| الصفحات | تطبيق التصميم على المستند كاملًا أو صفحة بعينها |
+| Title | Dragging, alignment, horizontal and vertical precision, nine presets, and a separate cover page |
+| Typography | Heading color, heading size, and body text size |
+| Background | Free color picker, background image, and opacity control |
+| Pages | Apply the design to the complete document or a selected page |
 
 ```mermaid
 flowchart TB
-    R[نتيجة البحث المحفوظة] --> P[تقسيم المحتوى إلى صفحات]
-    P --> M{نوع محتوى Markdown}
-    M -->|عنوان| H[تنسيق العناوين]
-    M -->|نقاط ونص| T[تنسيق عربي RTL]
-    M -->|جدول| B[جدول بخلايا وحدود]
-    M -->|مصدر| S[رابط مختصر قابل للنقر]
-    H --> D[تطبيق تصميم الصفحة]
+    R[Saved Research Result] --> P[Content Pagination]
+    P --> M{Markdown Content Type}
+    M -->|Heading| H[Heading Style]
+    M -->|Text and Lists| T[Arabic RTL Formatting]
+    M -->|Table| B[Bordered PDF Table]
+    M -->|Source| S[Short Clickable Link]
+    H --> D[Apply Page Design]
     T --> D
     B --> D
     S --> D
-    D --> V[معاينة PDF]
-    V --> O[طباعة أو مشاركة]
+    D --> V[Live PDF Preview]
+    V --> O[Print or Share]
 ```
 
-## المعمارية
+## Architecture
 
-المشروع منظم حسب الميزات، مع فصل واجهة المستخدم عن الوصول للبيانات والخدمات الخارجية. Riverpod يدير الحالة والآثار الجانبية، بينما تبقى SQLite مصدر الحقيقة المحلي.
+The codebase is organized by feature and keeps UI, state management, local persistence, external research, and PDF generation separated. Riverpod coordinates application state and side effects, while SQLite remains the local source of truth.
 
 ```mermaid
 graph TD
-    UI[Flutter UI · Arabic RTL] --> RP[Riverpod Providers & Notifiers]
+    UI[Flutter UI · Arabic RTL] --> RP[Riverpod Providers and Notifiers]
     RP --> RR[Search Repository]
     RP --> GS[Gemini Research Service]
     RP --> PS[PDF Document Service]
     RR --> DB[(SQLite)]
     GS --> GI[Gemini Interactions API]
     GI --> WEB[Google Search Tool]
-    PS --> PDF[PDF / Printing]
+    PS --> PDF[PDF and Printing]
     DB --> UI
     PDF --> UI
 ```
 
-### بنية المشروع
+### Project Structure
 
 ```text
 lib/
 ├── core/
-│   ├── database/             # إنشاء SQLite وتوفير الاتصال
-│   └── theme/                # الهوية البصرية والثيم
+│   ├── database/             # SQLite initialization and provider
+│   └── theme/                # Visual identity and application theme
 ├── features/
 │   ├── research/
-│   │   ├── data/             # Gemini، النماذج، ومستودع الأبحاث
-│   │   └── ui/               # الرئيسية، السجل، النتيجة، والتحرير
+│   │   ├── data/             # Gemini service, models, and repository
+│   │   └── ui/               # Home, history, results, and editing
 │   ├── pdf_export/
-│   │   ├── data/             # نموذج التصميم ومحرك إنشاء PDF
-│   │   └── ui/               # المصمم والمعاينة وأدوات التحكم
-│   ├── settings/             # حفظ مفتاح API محليًا
-│   └── shell/                # التنقل السفلي
-├── app.dart                  # اللغة والثيم ونقطة التطبيق
-└── main.dart                 # ProviderScope وتشغيل التطبيق
+│   │   ├── data/             # Design model and PDF generation engine
+│   │   └── ui/               # Designer, preview, and controls
+│   ├── settings/             # Local API key management
+│   └── shell/                # Bottom navigation shell
+├── app.dart                  # Locale, theme, and application root
+└── main.dart                 # ProviderScope and application entry point
 ```
 
-## مخطط البيانات
+## Data Model
 
 ```mermaid
 erDiagram
@@ -147,32 +147,32 @@ erDiagram
     }
 ```
 
-| الجدول | الغرض |
+| Table | Responsibility |
 |---|---|
-| `searches` | حفظ طلب البحث، طوله، النتيجة الكاملة، وتاريخ الإنشاء |
-| `settings` | حفظ إعدادات التطبيق، ومنها مفتاح Gemini API |
+| `searches` | Stores the request, selected length, complete result, and creation time |
+| `settings` | Stores application settings, including the Gemini API key |
 
-## التقنيات المستخدمة
+## Technology Stack
 
-- **Flutter + Dart** لبناء الواجهة متعددة المنصات.
-- **Riverpod 3** لإدارة الحالة وتحديث القوائم والعمليات غير المتزامنة.
-- **Gemini Interactions API** لتنفيذ البحث المتعمق.
-- **Google Search tool** للحصول على معلومات حديثة ومصادر.
-- **SQLite / sqflite** للتخزين المحلي الدائم.
-- **flutter_markdown** لعرض نتيجة البحث.
-- **pdf + printing** لإنشاء المستندات ومعاينتها وطباعتها.
-- **image_picker** لاختيار خلفيات صفحات PDF.
-- **Noto Naskh Arabic** لتضمين خط عربي موثوق داخل PDF.
+- **Flutter + Dart** for the cross-platform user interface.
+- **Riverpod 3** for state, list updates, and asynchronous operations.
+- **Gemini Interactions API** for in-depth research generation.
+- **Google Search tool** for current information and source discovery.
+- **SQLite / sqflite** for durable local storage.
+- **flutter_markdown** for displaying research results.
+- **pdf + printing** for document generation, previews, sharing, and printing.
+- **image_picker** for selecting PDF page backgrounds.
+- **Noto Naskh Arabic** for reliable embedded Arabic PDF typography.
 
-## بدء التشغيل
+## Getting Started
 
-### المتطلبات
+### Requirements
 
-- Flutter SDK متوافق مع Dart `^3.12.2`.
-- Android Studio أو Xcode حسب المنصة المستهدفة.
-- مفتاح Gemini API صالح يدعم واجهة Interactions وأداة Google Search.
+- A Flutter SDK compatible with Dart `^3.12.2`.
+- Android Studio or Xcode, depending on the target platform.
+- A valid Gemini API key with access to the Interactions API and Google Search tool.
 
-### التثبيت
+### Installation
 
 ```bash
 git clone https://github.com/mohaba7ri/researcher_app.git
@@ -181,57 +181,62 @@ flutter pub get
 flutter run
 ```
 
-### إعداد Gemini
+### Gemini Setup
 
-1. شغّل التطبيق.
-2. افتح تبويب **الإعدادات**.
-3. الصق مفتاح Gemini API.
-4. اضغط **حفظ المفتاح**.
-5. ارجع إلى الرئيسية وابدأ بحثًا جديدًا.
+1. Launch the application.
+2. Open the **Settings** tab.
+3. Paste your Gemini API key.
+4. Press **Save Key**.
+5. Return to Home and start a new research request.
 
-لا يُضاف المفتاح إلى ملفات المصدر أو Git. يحفظه التطبيق داخل قاعدة بياناته المحلية فقط.
+The API key is never added to the source code or Git. The application stores it only in its local database.
 
 > [!IMPORTANT]
-> التخزين الحالي مناسب للتطوير والاستخدام الشخصي. قبل توزيع التطبيق على نطاق واسع، انقل المفتاح إلى خدمة خلفية آمنة أو استخدم مخزن أسرار مشفرًا؛ لا تعتبر SQLite وحدها مخزنًا آمنًا للأسرار.
+> The current storage approach is suitable for development and personal use. Before distributing the application broadly, move API access behind a secure backend or use encrypted platform storage. SQLite alone should not be treated as a production secrets vault.
 
-## أوامر الجودة
+## Quality Checks
 
 ```bash
+# Format source files
 dart format .
+
+# Run static analysis
 flutter analyze
+
+# Run the test suite
 flutter test
 ```
 
-تتضمن الاختبارات الحالية التحقق من تحويل بيانات SQLite وإنشاء PDF عربي يحتوي على عناوين ونقاط ومصادر وجداول.
+The current tests verify SQLite row conversion and Arabic PDF generation with headings, lists, sources, and tables.
 
-## الخصوصية والبيانات
+## Privacy and Data Handling
 
-- الأبحاث المحفوظة تبقى في قاعدة SQLite على جهاز المستخدم.
-- طلب البحث يُرسل إلى Gemini عند الضغط على **ابدأ البحث** أو **إعادة البحث**.
-- لا يحتوي المستودع على مفاتيح API.
-- حذف بحث من السجل يحذف طلبه ونتيجته من قاعدة البيانات المحلية.
+- Saved research remains in the user's local SQLite database.
+- A request is sent to Gemini only when the user starts or repeats research.
+- No API keys are committed to this repository.
+- Deleting an item from History removes both its request and saved result from the local database.
 
-## ملاحظات المنصات
+## Platform Notes
 
-المشروع يحتوي على هياكل Flutter للمنصات الأساسية. التخزين الحالي مبني على `sqflite`، لذلك يُنصح باختبار Android وiOS أولًا. دعم Windows أو Linux أو Web يحتاج محول قاعدة بيانات مناسبًا لهذه المنصات قبل اعتباره جاهزًا للإنتاج.
+The repository includes the standard Flutter platform projects. Local persistence currently uses `sqflite`, so Android and iOS should be treated as the primary targets. Windows, Linux, and Web require a compatible database adapter before they can be considered production-ready.
 
-## أفكار للتطوير
+## Roadmap
 
-- تشفير مفتاح API باستخدام Keychain/Keystore.
-- تصدير واستيراد نسخة احتياطية للأبحاث.
-- قوالب PDF محفوظة وقابلة لإعادة الاستخدام.
-- فهرسة النص الكامل للسجل.
-- اختبارات Widget وGolden إضافية للواجهات العربية.
-- مزامنة اختيارية بين الأجهزة.
+- Encrypt API credentials with Keychain or Keystore.
+- Export and import research backups.
+- Save and reuse PDF design templates.
+- Add full-text search indexing for large histories.
+- Expand widget and golden test coverage for Arabic layouts.
+- Offer optional cross-device synchronization.
 
-## المساهمة
+## Contributing
 
-المساهمات مرحب بها. افتح Issue يشرح المشكلة أو الاقتراح، ثم أنشئ فرعًا واضح الاسم وأرسل Pull Request صغيرًا ومركّزًا مع الاختبارات المناسبة.
+Contributions are welcome. Open an issue that clearly describes the bug or proposal, create a focused branch, and submit a small pull request with relevant tests.
 
 ---
 
 <div align="center">
 
-صُنع للبحث العربي الهادئ، من الفكرة إلى ملف PDF.
+Built for calm Arabic research—from the first question to the final PDF.
 
 </div>
